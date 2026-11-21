@@ -215,12 +215,16 @@
     }
     .featured-card:hover { border-color: var(--accent); }
     .featured-shot {
+      position: relative;
       background: #0d0d10;
-      display: flex;
-      align-items: flex-start;
       overflow: hidden;
     }
+    /* The screenshot fills the card's height (set by the text) rather than
+       setting it, so a tall screenshot is trimmed at the bottom instead of
+       stretching the card. */
     .featured-shot img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -250,7 +254,7 @@
     .featured-body p { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
     @media (max-width: 760px) {
       .featured-card { grid-template-columns: 1fr; }
-      .featured-shot { max-height: 300px; }
+      .featured-shot { height: 300px; }
     }
 
     /* Projects */
@@ -489,16 +493,16 @@
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">Available for work</span>
-          <h1>Hi, I'm <span class="accent">Nuria Shafqat</span>.<br />I build at the intersection of tech, design and AI.</h1>
+          <h1>Hi, I'm <span class="accent">Nuria Shafqat</span>.<br />I make things with code and design, often using AI.</h1>
           <p>
-            I'm a Computer Science graduate with a First-Class degree from King's College London, and I love building
-            products that people genuinely find enjoyable. I'm particularly
-            interested in AI-assisted development, and in the way building with AI pushes our creativity and
-            encourages more efficient ways of working.
+            I'm a Computer Science graduate with a first-class degree from King's College London. I love building
+            things people enjoy using. I'm especially into AI-assisted development, and how building with
+            AI pushes me to be more creative and work faster.
           </p>
           <p>
-            Given my wide range of interests, I have developed skills spanning engineering, design, and content creation.
-            I'm excited by roles across this range, and I care about making things intuitive and easy for people to use.
+            I've got a lot of different interests, so I've picked up skills in engineering, design, video editing and
+            social media content. I'd be happy in a role that uses any of them. Whatever I'm working on, I care most
+            about making it easy to use.
           </p>
           <div class="cta-row">
             <a href="#projects" class="btn btn-primary">View my work</a>
@@ -518,18 +522,21 @@
         </div>
         <article class="featured-card reveal">
           <div class="featured-shot">
-            <img src="dj-assistant-card.png" alt="DJ Assistant app showing a next-track recommendation for Money Trees by Kendrick Lamar, with BPM and key compatibility analysis" />
+            <img src="dj-assistant-card.png" alt="DJ Assistant on a phone recommending In da Club by 50 Cent after In My Feelings by Drake as a 100% match, with stat tiles above a two-deck mixer" />
           </div>
           <div class="featured-body">
             <span class="featured-label">Featured project</span>
             <div class="icon">🎧</div>
-            <h3>DJ Set Assistant</h3>
-            <p>An AI-powered mixing companion for DJs, and my deepest dive into AI-assisted development so far. I got into DJing through a love of music rather than theory knowledge, and working out which tracks blend well took me ages, especially since I love mixing R&amp;B and hip-hop, where harmonic conventions are far less established than in house or electronic. So I built the tool I needed.</p>
-            <p>Type in the track you're playing and it recommends the best next song from your own library, scored on BPM match, harmonic key compatibility (Camelot wheel), and vibe. The scoring runs in Python with track data from the MusicBrainz API, and the Claude API generates a plain-English explanation of why the transition works, plus alternatives and a preview of the next three tracks.</p>
+            <h3>DJ set assistant</h3>
+            <p>An AI mixing helper for DJs, and my biggest AI project so far. I got into DJing because I love music, not because I knew any theory. Working out which tracks blend well took me ages. That was even harder with R&amp;B and hip-hop, which is what I love mixing, because there are far fewer rules for harmonic mixing there than in house or electronic. So I built the tool I needed.</p>
+            <p>You type in the track you're playing and it picks the best next song from your library. It scores tracks on harmonic key, using the Camelot wheel, and on tempo. It also checks the energy so the set keeps building instead of dropping off. You get a few alternatives and the next three tracks for your set too. Then you can hear the transition. There's a two-deck mixer in the browser that plays both songs, built with the Web Audio API. You can sync their tempos or hit Auto Mix to beat-match them.</p>
+            <p>The biggest thing I learned was not to trust AI with facts. I measured each song's audio myself with librosa, and the LLM's tempo guesses were only right 35% of the time. So BPM and key come from the audio now. Python rules pick a shortlist of tracks that actually mix well. Claude only chooses between those and explains why. Every pick gets checked before it shows up on the page.</p>
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">Flask</span>
               <span class="tag">Claude API</span>
+              <span class="tag">librosa</span>
+              <span class="tag">Web Audio API</span>
               <span class="tag">MusicBrainz API</span>
             </div>
             <div class="card-links">
@@ -542,27 +549,29 @@
         <div class="project-grid">
           <article class="card reveal">
             <div class="icon">🔒</div>
-            <h3>Designing for Consent Revocation</h3>
-            <p>My final-year HCI dissertation at King's, sparked by something my friends and I know firsthand: someone in a group photo later wishes it were taken down, but asking feels too awkward to actually do. I explored how photo-sharing platforms could let people take back control of photos they appear in, even after initially being fine with the upload, navigating the tension between one person's privacy and the uploader's rights. I designed an interactive Figma prototype of clear, non-confrontational revocation flows and evaluated it through usability testing and interviews with 10 participants.</p>
-            <p>Key finding: how people want to ask for a photo's removal depends on social closeness: a direct conversation works with close friends, while an indirect route like an anonymous form feels safer with acquaintances.</p>
-            <p><strong>Award:</strong> 78 (First-class)</p>
+            <h3>Designing for consent revocation</h3>
+            <p>My final-year HCI dissertation at King's. The idea came from something my friends and I have all been through. Someone in a group photo wishes it was taken down later, but asking feels too awkward. I looked at how photo-sharing apps could let people take back control of photos they're in, even if they were fine with the upload at first. The hard part is balancing one person's privacy against the uploader's rights. I designed an interactive Figma prototype with clear, non-confrontational ways to ask for a photo to come down. Then I tested it with 10 participants through usability tests and interviews.</p>
+            <p>The main thing I found was that how people want to ask depends on how close they are. With close friends, a direct conversation works. With acquaintances, something indirect like an anonymous form feels safer.</p>
+            <p><strong>Awarded 78</strong> (first-class)</p>
             <div class="tags">
-              <span class="tag">HCI Research</span>
+              <span class="tag">HCI research</span>
               <span class="tag">Figma</span>
-              <span class="tag">Usability Testing</span>
+              <span class="tag">Usability testing</span>
+              <span class="tag">Interviews</span>
             </div>
             <a href="https://www.figma.com/design/OtRUJJTxZ9M2oXLRGIRhGQ/Individual-Project-Prototype?node-id=0-1&amp;p=f" target="_blank" rel="noopener" class="card-link">Walk through the prototype</a>
           </article>
 
           <article class="card reveal">
             <div class="icon">🎛️</div>
-            <h3>Camelot Wheel Explorer</h3>
-            <p>An interactive, neon-glow guide to harmonic mixing, the music theory underpinning DJ Assistant. I built it because I couldn't picture what the Camelot wheel actually meant in music theory, so I made a version you can see and hear: click any of the 24 keys to find out which keys mix cleanly and why, with each key's chord synthesized live in the browser from raw oscillators via the Web Audio API, no audio libraries.</p>
-            <p>Pure SVG and vanilla JavaScript with zero dependencies: fully keyboard-accessible, with a table view, deep-linkable keys, and reduced-motion support.</p>
+            <h3>Camelot wheel explorer</h3>
+            <p>A neon guide to harmonic mixing, which is the music theory behind DJ Assistant. I couldn't picture what the Camelot wheel actually meant, so I made a version you can see and hear. Click any of the 24 keys to see which keys mix cleanly with it and why. Each key's chord is synthesised live in the browser from raw oscillators with the Web Audio API. There aren't any audio libraries.</p>
+            <p>It's plain SVG and vanilla JavaScript with no dependencies. You can use all of it with a keyboard. There's also a table view, and you can link straight to any key. It supports reduced motion too.</p>
             <div class="tags">
               <span class="tag">JavaScript</span>
               <span class="tag">SVG</span>
               <span class="tag">Web Audio API</span>
+              <span class="tag">Accessibility</span>
             </div>
             <div class="card-links">
               <a href="https://nuriahannahshafqat.github.io/camelot-explorer/" target="_blank" rel="noopener" class="card-link">Try it live</a>
@@ -579,18 +588,18 @@
       <div class="container">
         <div class="section-head reveal">
           <h2>Experience</h2>
-          <p>Roles and adventures beyond the code.</p>
+          <p>Where I've worked and what I've done outside my own projects.</p>
         </div>
         <div class="exp-list">
           <div class="exp-item reveal">
             <div class="exp-content">
               <div class="exp-top">
-                <h3>Engineer Intern <span class="exp-org">· Computation Ventures</span></h3>
-                <span class="exp-date">2026 – Present</span>
+                <h3>Engineer intern <span class="exp-org">· Computation Ventures</span></h3>
+                <span class="exp-date">2026 - present</span>
               </div>
               <div class="exp-body">
-                <p>A varied intern role spanning several projects. Building features for an AI-integrated platform for venture capital firm workflows, most recently enhancing the app's AI-powered meeting transcription system with in-transcript search and background transcription that persists when users navigate away.</p>
-                <p>Also designed and built the company's public website, working out how to serve two different audiences, investors and founders, in one interface. Small touches respond to the mouse, like draggable particles on the homepage and a draggable globe on the strategy page.</p>
+                <p>I work across a few different projects here. Mostly I build features for an AI platform that venture capital firms use for their day-to-day work. Most recently I improved its AI meeting transcription. I added search inside transcripts, and made transcription keep running in the background when you leave the page.</p>
+                <p>I also designed and built the company's public website. The tricky bit was making one site work for two audiences, investors and founders. There are small touches that react to the mouse, like particles you can drag on the homepage and a globe you can drag on the strategy page.</p>
                 <a href="https://www.computationvc.com/" target="_blank" rel="noopener" class="card-link">View the site</a>
               </div>
             </div>
@@ -598,30 +607,30 @@
           <div class="exp-item has-photo reveal">
             <div class="exp-content">
               <div class="exp-top">
-                <h3>Campus Leader <span class="exp-org">· Notion</span></h3>
-                <span class="exp-date">2024 – 2026</span>
+                <h3>Campus leader <span class="exp-org">· Notion</span></h3>
+                <span class="exp-date">2024 - 2026</span>
               </div>
-              <p>Represented Notion on campus, creating social media content and hosting events and workshops of around 50 attendees introducing students to the product, including a workshop at KCL Tech Summit, one of London's largest student-led tech conferences and careers fairs. Also published two Notion templates: a travel diary (5-star rating, 330+ downloads) and a student dashboard for UC Davis students (5-star rating, 60+ downloads).</p>
+              <p>I represented Notion on campus and made social media content for it. I also ran events for around 50 students at a time to show them how to use Notion, including a workshop at KCL Tech Summit, one of London's biggest student-led tech conferences and careers fairs. On top of that I published two Notion templates. One's a travel diary (5-star rating, 330+ downloads) and the other's a dashboard for UC Davis students (5-star rating, 60+ downloads).</p>
             </div>
             <img class="exp-photo" src="tech-summit-card.jpeg" alt="Nuria presenting a Notion workshop at KCL Tech Summit, with a Project Tracker demo on the projector screen" />
           </div>
           <div class="exp-item has-photo reveal">
             <div class="exp-content">
               <div class="exp-top">
-                <h3>Social Media Officer <span class="exp-org">· Pakistani Society, King's College London</span></h3>
-                <span class="exp-date">2025 – 2026</span>
+                <h3>Social media officer <span class="exp-org">· Pakistani Society, King's College London</span></h3>
+                <span class="exp-date">2025 - 2026</span>
               </div>
-              <p>Ran the society's social media presence, producing content with CapCut and Canva to promote events and grow engagement across the community; one video I made reached over 40k views. Producing this content strongly developed my video and photo editing skills.</p>
+              <p>I ran the society's social media, making content in CapCut and Canva to promote events and get more people involved. One video I made got over 40k views. Doing this got my video and photo editing a lot better.</p>
             </div>
             <img class="exp-photo portrait" src="pak-soc.jpeg" alt="Event poster designed for a KCL x LSE Pakistani Society games night" />
           </div>
           <div class="exp-item has-photo reveal">
             <div class="exp-content">
               <div class="exp-top">
-                <h3>Year Abroad <span class="exp-org">· University of California, Davis</span></h3>
-                <span class="exp-date">2024 – 2025</span>
+                <h3>Year abroad <span class="exp-org">· University of California, Davis</span></h3>
+                <span class="exp-date">2024 - 2025</span>
               </div>
-              <p>Spent a year of my CS degree studying in California, adapting to a new country and a very different academic system. Coursework included machine learning, where I evaluated models such as Naive Bayes and logistic regression on the UCI consumer purchasing dataset.</p>
+              <p>I spent a year of my CS degree studying in California, getting used to a new country and a very different university system. One of my modules was machine learning, where I tested models like Naive Bayes and logistic regression on the UCI consumer purchasing dataset.</p>
             </div>
             <img class="exp-photo" src="davis-card.jpg" alt="Nuria standing at the UC Davis campus sign at sunset" />
           </div>
@@ -634,14 +643,15 @@
       <div class="container">
         <div class="section-head reveal">
           <h2>Skills</h2>
-          <p>Tools and technologies I work with day to day.</p>
+          <p>Tools I use day to day.</p>
         </div>
         <div class="skills-wrap">
           <div class="skill-group reveal">
-            <h3>Frontend & Product Engineering</h3>
+            <h3>Frontend & product engineering</h3>
             <div class="chips">
               <span class="chip">HTML/CSS</span>
               <span class="chip">JavaScript</span>
+              <span class="chip">SVG</span>
               <span class="chip">Web Audio API</span>
             </div>
           </div>
@@ -658,7 +668,7 @@
             </div>
           </div>
           <div class="skill-group reveal">
-            <h3>AI, Design & Content</h3>
+            <h3>AI and creative tools</h3>
             <div class="chips">
               <span class="chip">Claude API / LLM integration</span>
               <span class="chip">Figma</span>
@@ -677,7 +687,7 @@
       <div class="container">
         <div class="contact-card reveal">
           <h2>Let's connect</h2>
-          <p>I'm currently open to job and internship opportunities. If you think I'd be a good fit for your team, or just want to say hello, I'd love to hear from you!</p>
+          <p>I'm open to jobs and internships right now. If you think I'd fit in on your team, or you just want to say hi, I'd love to hear from you.</p>
           <div class="contact-links">
             <a href="mailto:nuriashafqat02@gmail.com" class="btn btn-primary">nuriashafqat02@gmail.com</a>
             <a href="https://www.linkedin.com/in/nuria-shafqat/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
