@@ -205,7 +205,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0;
-      max-width: 820px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -252,38 +251,64 @@
       font-weight: 700;
     }
     .featured-body p { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
+    /* Shows the whole image on a matching background instead of cropping it */
+    .featured-shot.contain { background: #2d2f58; }
+    .featured-shot.contain img { object-fit: contain; object-position: center; }
+
+    /* Wide project: image across the top, title and text side by side below */
+    .wide-card { grid-template-columns: 1fr; }
+    .wide-card .featured-shot { aspect-ratio: 2128 / 1023; }
+    .wide-body {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 32px;
+      padding: 30px;
+    }
+    .wide-body h3 {
+      margin: 0;
+      font-size: 1.6rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+      max-width: 380px;
+    }
+    .wide-body p { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+    .wide-body .featured-label { display: block; }
     @media (max-width: 760px) {
       .featured-card { grid-template-columns: 1fr; }
       .featured-shot { height: 300px; }
+      .featured-shot.contain { height: 380px; }
+      .wide-card .featured-shot { height: auto; }
+      .wide-body { grid-template-columns: 1fr; gap: 14px; padding: 24px 26px; }
     }
 
     /* Projects */
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 24px;
     }
-    .project-grid .card:nth-child(1) { grid-column: span 3; }
-    .project-grid .card:nth-child(2) { grid-column: span 2; }
     @media (max-width: 760px) {
       .project-grid { grid-template-columns: 1fr; }
-      .project-grid .card { grid-column: auto; }
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 30px;
+      overflow: hidden;
       transition: border-color 0.18s ease, transform 0.18s ease;
     }
+    .card-shot {
+      display: block;
+      width: 100%;
+      aspect-ratio: 8 / 5;
+      object-fit: cover;
+    }
+    .card-body { padding: 26px 30px 30px; }
+    .card-body .featured-label { display: block; }
     .card:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
-    }
-    .card .icon,
-    .featured-body .icon {
-      font-size: 1.5rem;
-      margin-bottom: 16px;
     }
     .card h3 {
       margin: 0 0 10px;
@@ -312,7 +337,7 @@
     .card-link::after { content: " →"; }
     .card-links { display: flex; gap: 20px; flex-wrap: wrap; }
 
-    /* Experience — editorial timeline, layout flattened via display:contents */
+    /* Experience - editorial timeline, layout flattened via display:contents */
     .exp-list { display: flex; flex-direction: column; }
     .exp-item {
       display: grid;
@@ -520,16 +545,60 @@
           <h2>Projects</h2>
           <p>A few things I've designed and built recently.</p>
         </div>
+        <article class="featured-card wide-card reveal">
+          <div class="featured-shot">
+            <img src="computation-ventures-card.jpg" alt="Computation Ventures homepage, with a bold condensed headline on near-black and a cluster of mint green spheres as the menu" />
+          </div>
+          <div class="wide-body">
+            <div>
+              <span class="featured-label">Design + engineering</span>
+              <h3>Computation Ventures brand and website</h3>
+            </div>
+            <div>
+              <p>I led the brand redesign for this early-stage venture capital firm, then made its public website. I went for mint green on near-black, and the headlines are big and condensed.</p>
+              <p>The tricky bit was making one site work for two audiences, investors and founders. I also wanted it to be fun to explore, so the menu is a cluster of spheres you can drag and spin, and there's a globe you can drag on the strategy page.</p>
+              <div class="tags">
+                <span class="tag">Brand redesign</span>
+                <span class="tag">Web design</span>
+                <span class="tag">Interaction design</span>
+                <span class="tag">Front-end</span>
+              </div>
+              <a href="https://www.computationvc.com/" target="_blank" rel="noopener" class="card-link">View the site</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="featured-card reveal">
+          <div class="featured-shot contain">
+            <img src="consent-revocation-card.png" alt="Three phone screens from the prototype, covering the tagged person's options and the requests the uploader gets" />
+          </div>
+          <div class="featured-body">
+            <span class="featured-label">Design + research</span>
+            <h3>Designing for consent revocation</h3>
+            <p>My final-year HCI dissertation at King's. The idea came from something my friends and I have all been through. Someone in a group photo wishes it was taken down later, but asking feels too awkward. I looked at how photo-sharing apps could let people take back control of photos they're in, even if they were fine with the upload at first.</p>
+            <p>The hard part is balancing one person's privacy against the uploader's rights. I designed an interactive Figma prototype with clear, non-confrontational ways to ask for a photo to come down. Then I tested it with 10 participants through usability tests and interviews, and sorted what they said into eight themes in Miro.</p>
+            <p>The main thing I found was that how people want to ask depends on how close they are. With close friends, a direct conversation works. With acquaintances, something indirect like an anonymous form feels safer. People were split on anonymity though, so next I'd make it a choice.</p>
+            <p><strong>Awarded 78</strong> (first-class)</p>
+            <div class="tags">
+              <span class="tag">HCI research</span>
+              <span class="tag">Figma</span>
+              <span class="tag">Miro</span>
+              <span class="tag">Usability testing</span>
+              <span class="tag">Interviews</span>
+            </div>
+            <a href="https://www.figma.com/design/OtRUJJTxZ9M2oXLRGIRhGQ/Individual-Project-Prototype?node-id=0-1&amp;p=f" target="_blank" rel="noopener" class="card-link">Walk through the prototype</a>
+          </div>
+        </article>
+
         <article class="featured-card reveal">
           <div class="featured-shot">
             <img src="dj-assistant-card.png" alt="DJ Assistant on a phone recommending In da Club by 50 Cent after In My Feelings by Drake as a 100% match, with stat tiles above a two-deck mixer" />
           </div>
           <div class="featured-body">
-            <span class="featured-label">Featured project</span>
-            <div class="icon">🎧</div>
+            <span class="featured-label">Engineering + AI</span>
             <h3>DJ set assistant</h3>
-            <p>An AI mixing helper for DJs, and my biggest AI project so far. I got into DJing because I love music, not because I knew any theory. Working out which tracks blend well took me ages. That was even harder with R&amp;B and hip-hop, which is what I love mixing, because there are far fewer rules for harmonic mixing there than in house or electronic. So I built the tool I needed.</p>
-            <p>You type in the track you're playing and it picks the best next song from your library. It scores tracks on harmonic key, using the Camelot wheel, and on tempo. It also checks the energy so the set keeps building instead of dropping off. You get a few alternatives and the next three tracks for your set too. Then you can hear the transition. There's a two-deck mixer in the browser that plays both songs, built with the Web Audio API. You can sync their tempos or hit Auto Mix to beat-match them.</p>
+            <p>An AI mixing helper for DJs, and my biggest AI project so far. I love music, so I got into DJing without knowing any theory. Working out which tracks blend well took me ages. That was even harder with R&amp;B and hip-hop, which is what I love mixing, because there are far fewer rules for harmonic mixing there than in house or electronic. So I built the tool I needed.</p>
+            <p>You type in the track you're playing and it picks the best next song from your library. It scores tracks on harmonic key, using the Camelot wheel, and on tempo. It also checks the energy so the set keeps building. You get a few alternatives and the next three tracks for your set too. Then you can hear the transition. There's a two-deck mixer in the browser that plays both songs, built with the Web Audio API. You can sync their tempos or hit Auto Mix to beat-match them.</p>
             <p>The biggest thing I learned was not to trust AI with facts. I measured each song's audio myself with librosa, and the LLM's tempo guesses were only right 35% of the time. So BPM and key come from the audio now. Python rules pick a shortlist of tracks that actually mix well. Claude only chooses between those and explains why. Every pick gets checked before it shows up on the page.</p>
             <div class="tags">
               <span class="tag">Python</span>
@@ -548,34 +617,38 @@
 
         <div class="project-grid">
           <article class="card reveal">
-            <div class="icon">🔒</div>
-            <h3>Designing for consent revocation</h3>
-            <p>My final-year HCI dissertation at King's. The idea came from something my friends and I have all been through. Someone in a group photo wishes it was taken down later, but asking feels too awkward. I looked at how photo-sharing apps could let people take back control of photos they're in, even if they were fine with the upload at first. The hard part is balancing one person's privacy against the uploader's rights. I designed an interactive Figma prototype with clear, non-confrontational ways to ask for a photo to come down. Then I tested it with 10 participants through usability tests and interviews.</p>
-            <p>The main thing I found was that how people want to ask depends on how close they are. With close friends, a direct conversation works. With acquaintances, something indirect like an anonymous form feels safer.</p>
-            <p><strong>Awarded 78</strong> (first-class)</p>
-            <div class="tags">
-              <span class="tag">HCI research</span>
-              <span class="tag">Figma</span>
-              <span class="tag">Usability testing</span>
-              <span class="tag">Interviews</span>
+            <img class="card-shot" src="lin-health-card.jpg" alt="Lin Health landing page concept, with the headline Chronic pain can change over a photo of a woman in soft natural light" />
+            <div class="card-body">
+              <span class="featured-label">Design</span>
+              <h3>Lin Health landing page</h3>
+              <p>A concept I made on a one-day design trial. Lin Health helps people with chronic pain, and its current site is purple and white. I wanted something calmer and more natural.</p>
+              <p>My moodboard was full of desert terrain and natural light, because I wanted the page to feel like somewhere you could stretch out. I used deep green and a serif headline to get there. With more time, I'd bring in more of the moodboard's browns.</p>
+              <div class="tags">
+                <span class="tag">Web design</span>
+                <span class="tag">Moodboarding</span>
+                <span class="tag">Typography</span>
+                <span class="tag">Figma</span>
+              </div>
             </div>
-            <a href="https://www.figma.com/design/OtRUJJTxZ9M2oXLRGIRhGQ/Individual-Project-Prototype?node-id=0-1&amp;p=f" target="_blank" rel="noopener" class="card-link">Walk through the prototype</a>
           </article>
 
           <article class="card reveal">
-            <div class="icon">🎛️</div>
-            <h3>Camelot wheel explorer</h3>
-            <p>A neon guide to harmonic mixing, which is the music theory behind DJ Assistant. I couldn't picture what the Camelot wheel actually meant, so I made a version you can see and hear. Click any of the 24 keys to see which keys mix cleanly with it and why. Each key's chord is synthesised live in the browser from raw oscillators with the Web Audio API. There aren't any audio libraries.</p>
-            <p>It's plain SVG and vanilla JavaScript with no dependencies. You can use all of it with a keyboard. There's also a table view, and you can link straight to any key. It supports reduced motion too.</p>
-            <div class="tags">
-              <span class="tag">JavaScript</span>
-              <span class="tag">SVG</span>
-              <span class="tag">Web Audio API</span>
-              <span class="tag">Accessibility</span>
-            </div>
-            <div class="card-links">
-              <a href="https://nuriahannahshafqat.github.io/camelot-explorer/" target="_blank" rel="noopener" class="card-link">Try it live</a>
-              <a href="https://github.com/nuriahannahshafqat/camelot-explorer" target="_blank" rel="noopener" class="card-link">View the code</a>
+            <img class="card-shot" src="camelot-card.jpg" alt="The Camelot wheel, two rings of musical keys in rainbow colours on a black background" />
+            <div class="card-body">
+              <span class="featured-label">Engineering + interaction design</span>
+              <h3>Camelot wheel explorer</h3>
+              <p>A neon guide to harmonic mixing, which is the music theory behind DJ Assistant. I couldn't picture what the Camelot wheel actually meant, so I made a version you can see and hear. Click any of the 24 keys to see which keys mix cleanly with it and why. Each key's chord is synthesised live in the browser from raw oscillators with the Web Audio API. There aren't any audio libraries.</p>
+              <p>It's plain SVG and vanilla JavaScript with no dependencies. You can use all of it with a keyboard. There's also a table view, and you can link straight to any key. It supports reduced motion too.</p>
+              <div class="tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">SVG</span>
+                <span class="tag">Web Audio API</span>
+                <span class="tag">Accessibility</span>
+              </div>
+              <div class="card-links">
+                <a href="https://nuriahannahshafqat.github.io/camelot-explorer/" target="_blank" rel="noopener" class="card-link">Try it live</a>
+                <a href="https://github.com/nuriahannahshafqat/camelot-explorer" target="_blank" rel="noopener" class="card-link">View the code</a>
+              </div>
             </div>
           </article>
 
@@ -700,7 +773,7 @@
 
   <footer>
     <div class="container">
-      © <span id="year"></span> Nuria Shafqat. Designed and built by hand, no template.
+      © <span id="year"></span> Nuria Shafqat. Designed and built by hand.
     </div>
   </footer>
 
